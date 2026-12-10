@@ -1,0 +1,14 @@
+# 판독 서버 (Python 3.13, NVIDIA GPU). 앱(requirements.txt)과 별도 가상환경에 설치한다.
+# torch 는 GPU판을 먼저 설치:  pip install torch --index-url https://download.pytorch.org/whl/cu128
+# experiments/vision_eval/.venv 에 이미 모두 설치되어 있으면 그대로 써도 된다.
+fastapi
+uvicorn
+python-multipart        # 사진 업로드(multipart/form-data) 받기
+transformers            # Grounding DINO, SAM, Qwen2.5-VL
+accelerate              # device_map="cuda" 로 모델 올리기
+bitsandbytes            # Qwen 4비트 양자화
+opencv-python           # 원근 보정
+pillow
+numpy
+paddlepaddle            # PaddleOCR 실행 엔진 (CPU판)
+paddleocr

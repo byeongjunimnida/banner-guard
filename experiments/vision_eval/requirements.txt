@@ -1,0 +1,9 @@
+# torch 는 GPU(CUDA)판을 먼저 설치: pip install torch torchvision --index-url https://download.pytorch.org/whl/cu128
+transformers
+accelerate
+bitsandbytes
+opencv-python
+pillow
+easyocr
+paddlepaddle
+paddleocr

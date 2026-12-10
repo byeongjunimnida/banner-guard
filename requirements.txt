@@ -1,0 +1,7 @@
+fastapi
+uvicorn
+python-multipart        # 사진 업로드(multipart/form-data) 처리
+pillow                  # 이미지 읽기, 합성 데이터 생성
+numpy
+opencv-python-headless  # ORB 특징점 매칭 (같은 현수막 판별)
+httpx                   # 판독 서버 호출, 테스트(fastapi TestClient)

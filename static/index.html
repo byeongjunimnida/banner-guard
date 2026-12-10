@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>불법 광고물 신고 · 대전광역시</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="style.css?v=7">
+</head>
+<body class="citizen">
+<header>
+  <h1>불법 광고물 신고 <small>대전광역시</small></h1>
+</header>
+
+<main class="narrow">
+  <!-- 신고 등록: 사진·위치·신고자 정보를 서버로 보낸다 (일시는 서버가 접수 시각으로 기록) -->
+  <form id="report-form" class="card form">
+    <h2>신고하기</h2>
+    <p class="hint"><b>대전광역시 안</b>에서 발견한 것만 접수합니다.</p>
+
+    <label>광고물 사진 <input type="file" name="image" accept="image/jpeg,image/png,image/webp" capture="environment" required></label>
+    <img id="preview" class="photo-preview" alt="" hidden>
+
+    <!-- 위치 = 지도의 핀 (휴대폰 현재 위치로 자동, 눌러서 고칠 수 있음) / 일시 = 접수 시각 (서버가 기록) -->
+    <input type="hidden" name="lat"><input type="hidden" name="lon">
+    <ul class="auto-info">
+      <li>📍 위치: <span id="location-status">확인 중…</span>
+        <div id="pick-map"></div>
+        <span class="hint">광고물이 있는 자리가 아니면 지도를 눌러 핀을 옮겨 주세요.</span></li>
+      <li>🕒 일시: 신고 접수 시각으로 자동 기록됩니다</li>
+    </ul>
+
+    <fieldset>
+      <legend>신고자 정보</legend>
+      <label>이름 <input name="reporter_name" maxlength="50" required autocomplete="name"></label>
+      <label>연락처 <input name="reporter_contact" maxlength="100" required placeholder="010-0000-0000 또는 이메일" autocomplete="tel"></label>
+      <label class="check"><input type="checkbox" id="consent" required>
+        신고 처리 안내를 위해 이름·연락처를 수집하는 데 동의합니다. 이 정보는 광고물 분석에 쓰이지 않습니다.</label>
+    </fieldset>
+
+    <button type="submit" id="submit">신고 접수</button>
+    <p id="submit-status" class="hint"></p>
+  </form>
+
+  <!-- 처리 상태: 접수번호로 자기 신고만 조회 -->
+  <section class="card">
+    <h2>처리 상태 조회</h2>
+    <form id="lookup-form" class="inline">
+      <input name="code" placeholder="접수번호 (예: ABCD-EFGH-JKMN)" required>
+      <button type="submit" class="small">조회</button>
+    </form>
+    <div id="my-receipts" class="hint"></div>
+    <div id="status"></div>
+  </section>
+
+  <p class="hint footer-link"><a href="/admin.html">담당 공무원 로그인</a></p>
+</main>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="report.js?v=10"></script>
+</body>
+</html>

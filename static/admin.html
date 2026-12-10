@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>불법 광고물 반복 위반 탐지·행정지원</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <!-- ?v= : 화면 파일을 바꾸면 숫자를 올려 브라우저가 예전 파일(캐시)을 쓰지 않게 한다 -->
+  <link rel="stylesheet" href="style.css?v=24">
+</head>
+<body>
+<!-- 로그인 화면: API가 401(로그인 필요)을 돌려주면 표시된다 -->
+<div id="login" class="login-wrap" hidden>
+  <form id="login-form" class="card form login-card">
+    <h2>담당 공무원 로그인</h2>
+    <label>아이디 <input name="username" autocomplete="username" required></label>
+    <label>비밀번호 <input name="password" type="password" autocomplete="current-password" required></label>
+    <button type="submit">로그인</button>
+    <p id="login-error" class="hint"></p>
+    <p class="hint">시민 신고는 <a href="/">신고 페이지</a>에서 할 수 있습니다.</p>
+  </form>
+</div>
+
+<header>
+  <h1>불법 광고물 반복 위반 탐지·행정지원 <small>담당자</small>
+    <span class="who"><span id="who"></span> <button id="logout" class="small">로그아웃</button></span></h1>
+  <nav>
+    <button data-tab="dashboard" class="active">대시보드</button>
+    <button data-tab="review">확인 대기열 <span id="badge-review" class="badge"></span></button>
+    <button data-tab="violators">위반 주체</button>
+    <button data-tab="cases">정비 대상</button>
+    <button data-tab="audit">처리 기록</button>
+    <button data-tab="settings">설정</button>
+  </nav>
+</header>
+
+<main>
+  <!-- 대시보드: 핵심 지표 + 지도 + 조치 필요 업체 -->
+  <section id="tab-dashboard" class="tab active">
+    <div id="stats" class="stats"></div>
+    <div class="grid2 dash">
+      <div class="card"><h2>게시 빈도 지도
+          <select id="map-period" class="map-period"><option value="">전체 기간</option></select></h2>
+        <div id="map"></div>
+        <div id="map-legend" class="legend"></div>
+        <p class="hint"><span id="map-summary"></span> · 색 = 업체 · 원 크기 = 같은 지점 적발 수 · 흐린 원 = 철거 완료 · 업체를 누르면 그 업체만 표시</p></div>
+      <div class="card"><h2>조치 필요 업체</h2>
+        <p class="hint">순서 = 과태료 미처리가 있는 업체 → 위반 회차가 많은 업체 → 최근 적발. 위반 회차는 주 단위(한 주에 여러 장이어도 1회)</p>
+        <div class="table-wrap"><table id="action-table"></table></div></div>
+    </div>
+  </section>
+
+  <!-- 확인 대기열: 추정 연결·저신뢰 OCR은 담당자 승인 후에만 이력에 합친다 -->
+  <section id="tab-review" class="tab">
+    <div id="review-list"></div>
+    <!-- 도움말은 목록 아래에 (각 항목의 사유는 카드 머리에 이미 나온다) -->
+    <p class="hint">※ 전화번호·QR로 업체를 자동 확정하지 못한 건입니다. 후보 점수 = 판독 번호·디자인·업체명·과거 게시 지점 근거의 합.
+      업체를 정하기 전에는 대기열에서 빠지지 않습니다.</p>
+  </section>
+
+  <section id="tab-violators" class="tab">
+    <div class="grid2">
+      <div class="card"><h2>위반 주체 목록</h2><table id="violator-table"></table></div>
+      <div class="card" id="violator-detail"><p class="hint">왼쪽에서 위반 주체를 선택하세요.</p></div>
+    </div>
+  </section>
+
+  <section id="tab-cases" class="tab">
+    <div class="grid2 cases-layout">
+      <div class="card"><h2>정비 대상 목록
+          <select id="case-filter" class="map-period"><option value="">전체</option><option value="open">철거 대기</option><option value="closed">철거 완료</option></select></h2>
+        <table id="case-table"></table></div>
+      <div class="card case-detail" id="case-detail"><p class="hint">왼쪽에서 정비 대상을 선택하세요.</p></div>
+    </div>
+  </section>
+
+  <section id="tab-audit" class="tab"><table id="audit-table"></table></section>
+
+  <!-- 지자체마다 다를 수 있는 운영 값 (app/settings.py). 바꾸면 처리 기록에 남는다 -->
+  <section id="tab-settings" class="tab">
+    <div class="card settings">
+      <h2>운영 설정</h2>
+      <p class="hint">조례·운영 방침에 따라 구마다 다를 수 있는 값입니다. 과태료 금액은 현수막 장수·면적별로 정해져 시스템에서 계산하지 않습니다.</p>
+      <form id="settings-form"></form>
+    </div>
+  </section>
+</main>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="app.js?v=41"></script>
+</body>
+</html>

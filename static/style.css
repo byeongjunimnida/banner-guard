@@ -1,0 +1,170 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Malgun Gothic", system-ui, sans-serif; background: #f4f5f7; color: #1f2328; }
+header { background: #1f3a5f; color: #fff; padding: 12px 20px; }
+header h1 { margin: 0 0 8px; font-size: 18px; }
+nav button { background: transparent; color: #cfd8e3; border: 0; padding: 6px 12px; cursor: pointer; font-size: 14px; border-radius: 4px; }
+nav button.active { background: #fff; color: #1f3a5f; font-weight: bold; }
+.badge { background: #d73a49; color: #fff; border-radius: 10px; padding: 0 6px; font-size: 12px; }
+.badge:empty { display: none; }
+main { padding: 16px 20px; }
+.tab { display: none; }
+.tab.active { display: block; }
+.card { background: #fff; border: 1px solid #d8dee4; border-radius: 6px; padding: 14px; margin-bottom: 14px; }
+.card h2 { margin: 0 0 10px; font-size: 15px; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+@media (max-width: 900px) { .grid2 { grid-template-columns: 1fr; } }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 10px; margin-bottom: 14px; }
+.stat { background: #fff; border: 1px solid #d8dee4; border-radius: 6px; padding: 10px 12px; }
+.stat .v { font-size: 22px; font-weight: bold; }
+.stat .l { font-size: 12px; color: #57606a; }
+#map { height: 560px; border-radius: 4px; }
+/* 대시보드: 지도와 조치 필요 업체 카드를 같은 높이로. 표가 길면 카드 안에서 스크롤 */
+.dash > .card { display: flex; flex-direction: column; margin-bottom: 0; }
+.dash .table-wrap { flex: 1; min-height: 0; max-height: 560px; overflow-y: auto; }
+/* 지도 범례: 업체 색 칩. 누르면 그 업체만 보기 */
+.legend { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.chip { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; padding: 3px 10px; border: 1px solid #d0d7de;
+  border-radius: 14px; background: #fff; cursor: pointer; color: #1f2328; }
+.chip:hover { border-color: #1f6feb; }
+.chip.on { border-color: #1f6feb; background: #ddf4ff; font-weight: bold; }
+.chip.muted { cursor: default; color: #57606a; }
+.chip.reset { color: #1f6feb; }
+.dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; vertical-align: middle; }
+.map-period { float: right; font-size: 12px; font-weight: normal; padding: 2px 4px; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; background: #fff; }
+th, td { border-bottom: 1px solid #eaeef2; padding: 6px 8px; text-align: left; vertical-align: top; }
+th { background: #f6f8fa; }
+tr.clickable { cursor: pointer; }
+tr.clickable:hover { background: #f0f6ff; }
+.hint { color: #57606a; font-size: 12px; margin: 4px 0 10px; }
+button.primary, form button { background: #1f6feb; color: #fff; border: 0; border-radius: 4px; padding: 6px 12px; cursor: pointer; }
+button.danger { background: #fff; color: #d73a49; border: 1px solid #d73a49; border-radius: 4px; padding: 6px 12px; cursor: pointer; }
+button.small { padding: 3px 8px; font-size: 12px; }
+.store-cand { padding: 3px 0; }
+.settings { max-width: 760px; }
+.setting { padding: 10px 0; border-bottom: 1px solid #eaeef2; }
+.setting label { display: flex; align-items: center; gap: 10px; }
+.setting input, .setting select { width: 110px; padding: 4px 6px; }
+.setting p.hint { margin: 6px 0 0; }
+#settings-form > button { margin-top: 12px; }
+/* 위반 주체: 업체명 확인이 필요할 때만 보이는 박스 */
+.name-box { background: #fff8c5; border: 1px solid #eedc82; border-radius: 6px; padding: 8px 10px; margin: 8px 0; font-size: 13px; }
+details.more summary { font-size: 12px; color: #57606a; cursor: pointer; margin-top: 6px; }
+#violator-detail h3 { font-size: 14px; margin: 14px 0 4px; }
+/* 정비 대상: 왼쪽 목록 + 오른쪽 사진 패널. 패널은 목록을 내려도 화면에 붙어 있다 */
+.cases-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: start; }
+@media (max-width: 900px) { .cases-layout { grid-template-columns: 1fr; } }
+.case-detail { position: sticky; top: 10px; max-height: calc(100vh - 20px); overflow-y: auto; }
+.case-photos figure { margin: 0 0 12px; }
+.case-photos img { width: 100%; max-height: 70vh; object-fit: contain; background: #f6f8fa; border: 1px solid #d8dee4; border-radius: 4px; }
+.case-photos figcaption { font-size: 12px; color: #57606a; margin-top: 4px; }
+tr.selected { background: #ddf4ff; }
+tr.selected:hover { background: #ddf4ff; }
+/* 확인 대기열 사진 아래 요약 */
+dl.facts { display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; margin: 6px 0; font-size: 13px; }
+dl.facts dt { color: #57606a; }
+dl.facts dd { margin: 0; }
+details.ocr-more summary { font-size: 12px; color: #57606a; cursor: pointer; }
+details.ocr-more .ocr { max-height: 160px; overflow-y: auto; margin-top: 4px; }
+.thumbs img { width: 100%; border-radius: 4px; border: 1px solid #d8dee4; cursor: zoom-in; }
+.ocr { white-space: pre-wrap; font-size: 12px; background: #f6f8fa; padding: 6px; border-radius: 4px; }
+/* 확인 대기열 공통 사진: 높이를 제한하고 비율 유지. 누르면 확대 보기 */
+.photo { position: relative; background: #f6f8fa; border: 1px solid #d8dee4; border-radius: 6px; overflow: hidden; }
+.photo img { display: block; width: 100%; height: 100%; object-fit: contain; cursor: zoom-in; }
+.photo .zoom-hint { position: absolute; right: 8px; bottom: 8px; background: rgba(15, 30, 50, .7); color: #fff;
+  font-size: 12px; padding: 3px 8px; border-radius: 12px; pointer-events: none; }
+#review-list > h2 { font-size: 15px; margin: 6px 0 10px; }
+h3.sub { font-size: 13px; margin: 0 0 8px; }
+h3.sub .hint { font-weight: normal; margin-left: 6px; }
+/* 업체 미확인 카드: 왼쪽 신고 사진(고정 폭), 오른쪽 후보·직접 정하기 */
+.identify-item { border-left: 4px solid #d4a72c; }
+.identify-head { margin-bottom: 10px; }
+/* 확인할 신고 사진(주인공)은 크게, 후보 카드는 작게 -> '이 사진을 보고 후보 중에 고른다'는 위계가 보이게 */
+.identify-body { display: grid; grid-template-columns: 480px minmax(0, 1fr); gap: 20px; align-items: start; }
+.identify-photo .photo { aspect-ratio: 3 / 4; border: 2px solid #d4a72c; }   /* 휴대폰 세로 사진 비율 -> 양옆 빈칸 없음 */
+.identify-photo h3.sub { color: #9a6700; }
+/* 후보 업체 카드: 나란히 놓아 사진끼리 비교. 가장 점수 높은 후보는 테두리로 강조 */
+/* 카드 칸은 항상 4개 (후보 최대 3개 = config.MAX_IDENTIFY_CANDIDATES + '후보에 없는 업체' 1개).
+   모든 카드가 같은 크기이고, 화면이 좁으면 아래로 쌓지 않고 옆으로 넘겨 본다 */
+.cand-grid { display: grid; grid-template-columns: repeat(4, minmax(180px, 1fr)); gap: 12px; overflow-x: auto; padding-bottom: 4px; }
+.cand { display: flex; flex-direction: column; gap: 6px; padding: 10px; border: 1px solid #d8dee4; border-radius: 8px; background: #fff;
+  transition: border-color .15s, box-shadow .15s; }
+.cand:hover { border-color: #1f6feb; box-shadow: 0 2px 8px rgba(31, 111, 235, .12); }
+.cand.best { border: 2px solid #1f6feb; }
+.cand .hint { margin: 0; }
+.cand .photo { aspect-ratio: 3 / 4; }
+.cand-name { font-size: 14px; }
+.cand-why { font-size: 12px; color: #57606a; }
+.rank { display: inline-block; width: 20px; height: 20px; border-radius: 10px; background: #1f3a5f; color: #fff; text-align: center; font-size: 12px; line-height: 20px; }
+.score { display: flex; align-items: center; gap: 8px; font-size: 12px; color: #57606a; }
+.score .bar { flex: 1; height: 6px; background: #eaeef2; border-radius: 3px; overflow: hidden; }
+.score .bar i { display: block; height: 100%; background: #1f6feb; }
+.cand-actions { display: flex; gap: 6px; margin-top: auto; }
+.cand-actions .primary { flex: 1; }
+button.ghost { background: #fff; color: #57606a; border: 1px solid #d0d7de; border-radius: 4px; padding: 6px 12px; cursor: pointer; }
+button.ghost:hover { color: #d73a49; border-color: #d73a49; }
+/* 후보에 없는 업체: 후보 카드 옆 남는 자리를 채우는 카드 (좁은 폭이라 이름과 버튼이 가깝다) */
+.cand.other { background: #f6f8fa; border-style: dashed; }   /* 화면 코드에서 항상 후보들 뒤에 놓는다 */
+.cand.other:hover { box-shadow: none; }
+.rank.plus { background: #8c959f; }
+/* 카드 폭이 좁아 결과 한 줄을 '이름 / 버튼' 두 줄로 쌓는다 -> 버튼이 이름 바로 아래 */
+.cand.other .result { flex-direction: column; align-items: stretch; gap: 6px; }
+.cand.other .result button { width: 100%; }
+.biz-search { display: block; width: 100%; padding: 8px 10px; font-size: 14px; border: 1px solid #d0d7de; border-radius: 6px; }
+.biz-search:focus { outline: none; border-color: #1f6feb; box-shadow: 0 0 0 3px rgba(31, 111, 235, .15); }
+.search-results { overflow-y: auto; max-height: 340px; }
+.search-results > .hint { margin: 4px 0; }
+.result { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 7px 10px; margin-top: 6px;
+  background: #fff; border: 1px solid #eaeef2; border-radius: 6px; font-size: 13px; }
+.result:hover { border-color: #1f6feb; }
+.result .hint { margin: 2px 0 0; }
+@media (max-width: 1100px) { .identify-body { grid-template-columns: 1fr; } }
+/* 같은 업체 여부 카드 */
+.review-item { display: grid; grid-template-columns: 1fr 1fr 220px; gap: 12px; align-items: start; }
+.review-item .photo { height: 300px; }
+.review-item .actions { display: flex; flex-direction: column; gap: 6px; }
+/* 사진 확대 보기 (전체 화면) */
+.viewer { position: fixed; inset: 0; background: rgba(10, 15, 25, .92); z-index: 3000; overflow: hidden; }
+.viewer[hidden] { display: none; }
+.viewer img { position: absolute; left: 0; top: 0; max-width: none; transform-origin: 0 0; cursor: grab; user-select: none; touch-action: none; }
+.viewer img:active { cursor: grabbing; }
+.viewer-bar { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); display: flex; gap: 6px; }
+.viewer-bar button { background: rgba(255, 255, 255, .92); border: 0; border-radius: 4px; padding: 6px 12px; cursor: pointer; font-size: 13px; }
+.viewer-tip { position: absolute; top: 10px; left: 50%; transform: translateX(-50%); color: #cfd8e3; font-size: 12px; }
+.tag { display: inline-block; font-size: 11px; padding: 1px 6px; border-radius: 3px; background: #ddf4ff; color: #0969da; }
+.tag.warn { background: #fff8c5; color: #9a6700; }
+.tag.danger { background: #ffebe9; color: #cf222e; font-weight: bold; }
+/* 처리 완료(과태료 부과됨 등). 기본 태그의 파란색은 선택된 행 배경과 같아 묻히므로 초록으로 구분 */
+.tag.done { background: #dafbe1; color: #1a7f37; }
+.thumbs { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 8px; margin-top: 10px; }
+.thumbs figure { margin: 0; font-size: 11px; color: #57606a; }
+.form label { display: block; margin-bottom: 8px; font-size: 13px; }
+.form input, .form select, .form textarea { display: block; width: 100%; max-width: 480px; padding: 5px; margin-top: 2px; }
+pre { white-space: pre-wrap; font-size: 12px; }
+header small { font-weight: normal; font-size: 13px; opacity: .8; margin-left: 6px; }
+header .who { float: right; font-size: 13px; font-weight: normal; }
+.login-wrap { position: fixed; inset: 0; background: rgba(15, 30, 50, .55); display: flex; align-items: center; justify-content: center; z-index: 2000; }
+.login-wrap[hidden] { display: none; }
+.login-card { width: 340px; }
+/* 시민 화면 */
+main.narrow { max-width: 640px; margin: 0 auto; }
+.citizen fieldset { border: 1px solid #d8dee4; border-radius: 4px; margin: 0 0 10px; padding: 8px 10px; }
+.citizen legend { font-size: 13px; font-weight: bold; }
+.citizen .row { display: flex; gap: 10px; }
+.citizen .row label { flex: 1; }
+.form label.check { display: flex; gap: 6px; align-items: flex-start; font-size: 12px; }
+.form label.check input { width: auto; display: inline; margin-top: 2px; }
+/* 자동으로 기록되는 위치·일시 안내 (입력칸 아님) */
+.auto-info { list-style: none; padding: 8px 10px; margin: 0 0 10px; background: #f6f8fa; border: 1px solid #d8dee4;
+  border-radius: 4px; font-size: 13px; }
+.auto-info li { margin: 2px 0; }
+.auto-info .hint { margin: 0; }
+/* 신고 위치 지도: 휴대폰 위치로 핀을 놓고, 눌러서(끌어서) 고친다 */
+#pick-map { height: 240px; border-radius: 4px; margin: 6px 0 4px; }
+.photo-preview { max-width: 100%; max-height: 260px; border-radius: 4px; margin-bottom: 8px; }
+form.inline { display: flex; gap: 6px; }
+form.inline input { flex: 1; padding: 5px; }
+ol.steps { padding-left: 20px; }
+ol.steps li { color: #8c959f; margin-bottom: 6px; }
+ol.steps li.done { color: #1a7f37; }
+.footer-link { text-align: center; }
